@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscribe • Creative Masters ArtLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Subscribe to Creative Masters ArtLink — Showcase your creative portfolio, gain visibility, and connect with clients worldwide." />  
+</head>
+<body>
+  
+ <nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <div class="logo">
+        <img src="./assets/WhatsApp Image 2025-08-29 at 20.11.26_c6dc3c5b.jpg" alt="">
+      </div>
+      <span>Creative Masters</span>
+    </a>
+
+    <!-- Hamburger button -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Links -->
+    <div class="nav-links" id="navLinks"> 
+      <a href="main.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Portfolio</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="events.html">Events</a>
+      <a href="learn.html">Learn</a>
+      
+
+      <!-- Logout icon -->
+      <a href="index.html" title="Logout" style="margin-left:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--muted)" viewBox="0 0 24 24">
+          <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm5-11H3c-1.1 0-2 .9-2 2v6h2V4h18v16H3v-6H1v6c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: var(--bg, #0b0f14);
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    position: sticky;  
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Hide navbar when scrolling down */
+  nav.hide {
+    transform: translateY(-100%);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text, #fff);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* Tablet & smaller */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 60px;
+      right: 1rem;
+      width: 200px;
+      background: #111722;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+      border-radius: 12px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.show {
+      transform: scaleY(1);
+    }
+
+    .nav-links a {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--text, #fff);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Small phones */
+  @media (max-width: 480px) {
+    nav {
+      padding: 0.5rem 1rem;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+    }
+
+    .nav-links {
+      width: 160px;
+      padding: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+  }
+
+  /* Extra small phones */
+  @media (max-width: 360px) {
+    .nav-links {
+      width: 140px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Animate hamburger into an X */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+</style>
+
+
+<script>
+  const navbar = document.getElementById("navbar");
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > lastScrollY) {
+      // Scrolling down → hide navbar
+      navbar.classList.add("hide");
+    } else {
+      // Scrolling up → show navbar
+      navbar.classList.remove("hide");
+    }
+    lastScrollY = window.scrollY;
+  });
+</script>
+
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    hamburger.classList.toggle("active");
+  });
+</script>
+
+
+ <style>
+    
+    h2,h3 { color:#fff; }
+
+    /* Layout Grid */
+    .subscription-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+      margin: 2rem;
+    }
+
+    .form-wrapper { max-width:600px; margin:auto; }
+
+    /* Image Overlay */
+    /* Layout Grid */
+.subscription-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* form left, image right */
+  gap: 2rem;
+  align-items: center; /* vertically center items */
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+
+/* Image Overlay */
+.image-wrapper {
+  position: relative;
+  background: url('assets/huy-phan-LEVRaos2Ero-unsplash.jpg') center/cover no-repeat;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 400px; /* smaller and consistent height */
+  display: flex;
+  align-items: center; /* vertically center overlay text */
+  justify-content: center; /* horizontally center overlay text */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+.image-wrapper:hover {
+  transform: scale(1.02);
+}
+.image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  border-radius: 20px;
+}
+.overlay-text {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 2rem;
+  max-width: 300px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.overlay-text h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.overlay-text ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.overlay-text li {
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .subscription-grid {
+    grid-template-columns: 1fr; /* stack form and image */
+    text-align: center;
+  }
+  .image-wrapper {
+    height: 300px;
+    margin: 0 auto;
+    max-width: 90%;
+  }
+  .overlay-text {
+    max-width: 90%;
+    padding: 1rem 1.5rem;
+  }
+}
+
+
+    /* Subscription Form */
+    .subscription-form {
+      background: #111827; padding:2rem; border-radius:12px; border:1px solid rgba(255,255,255,.1);
+      display:flex; flex-direction:column; gap:1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .subscription-form label { font-weight:600; font-size:0.95rem; }
+    .subscription-form input, .subscription-form textarea {
+      width:100%; padding:12px 14px; border:1px solid rgba(255,255,255,.15);
+      border-radius:10px; font-size:0.95rem; background:#0c121b; color:#fff;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .subscription-form input:focus, .subscription-form textarea:focus {
+      border-color:#7c5cff; box-shadow:0 0 0 3px rgba(124,92,255,0.3); outline:none;
+    }
+    .subscription-form .btn {
+      background: linear-gradient(90deg,#7c5cff,#5e3bbd);
+      color:#fff; font-size:1rem; font-weight:700; border:none; padding:12px; border-radius:10px; cursor:pointer;
+      transition: transform .2s;
+    }
+    .subscription-form .btn:hover { transform:translateY(-2px); }
+    .muted { font-size:0.9rem; color:#aaa; }
+
+    /* Modal */
+    .modal { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.7); }
+    .modal-content { background:#111827; margin:10% auto; padding:2rem; border-radius:12px; width:90%; max-width:500px; position:relative; display:flex; flex-direction:column; gap:1rem; }
+    .modal-content h3 { text-align:center; }
+    .modal-content label { color:#fff; font-weight:600; }
+    .modal-content input, .modal-content textarea { width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0c121b; color:#fff; }
+    .modal-content button.btn { background: linear-gradient(90deg,#7c5cff,#5e3bbd); color:#fff; padding:12px; border-radius:10px; border:none; font-weight:700; cursor:pointer; }
+    .modal .close { position:absolute; top:15px; right:20px; color:#fff; font-size:24px; cursor:pointer; }
+
+    /* Responsive */
+    @media(max-width:900px){.subscription-grid{grid-template-columns:1fr;}.image-wrapper{min-height:350px;}.overlay-text{padding:1.5rem;max-width:100%;}}
+    @media(max-width:600px){.subscription-form{padding:1.5rem;}.overlay-text h3{font-size:1.3rem;}.overlay-text li{font-size:0.95rem;}}
+  </style>
+</head>
+<body>
+
+<section class="subscription-grid">
+
+  <!-- Left: Subscription Form -->
+  <div class="form-wrapper">
+    <h2>Subscribe & Showcase Your Portfolio</h2>
+    <p class="lead">Join Creative Masters ArtLink to publish your business, skills, and services. Gain access to clients, portfolio tools, and exclusive privileges.</p>
+
+    <form id="subscriptionForm" class="subscription-form">
+      <label>Full Name</label>
+      <input type="text" name="full_name" required>
+
+      <label>Business / Brand Name</label>
+      <input type="text" name="business_name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Phone Number</label>
+      <input type="text" name="phone" required>
+
+      <label>Skills / Services Offered</label>
+      <textarea name="skills" rows="4" placeholder="e.g. Graphic Design, Photography, Fashion Design" required></textarea>
+
+      <!-- ✅ New Fields -->
+      <label>Price</label>
+      <input type="number" name="price" placeholder="e.g. 1500" required>
+
+      <label>Old Price</label>
+      <input type="number" name="oldPrice" placeholder="e.g. 2000">
+
+      <label>Delivery Time</label>
+      <input type="text" name="delivery" placeholder="e.g. 3 days" required>
+
+      <label style="margin-top:1rem; display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" id="addToLearn"> Add my services to the Learn page
+      </label>
+
+      <button type="submit" class="btn">Subscribe Now</button>
+      <div id="formMessage" style="margin-top:10px;color:#ffd166;"></div>
+    </form>
+
+    <p class="muted" style="margin-top:10px;">* After submitting, you will receive an invoice. Subscription fee: R200/month</p>
+  </div>
+
+  <!-- Right: Image with Text -->
+  <div class="image-wrapper">
+    <div class="overlay-text">
+      <h3>Why Subscribe?</h3>
+      <ul>
+        <li>✔ Showcase your creative portfolio worldwide</li>
+        <li>✔ Get discovered by new clients daily</li>
+        <li>✔ Access premium networking opportunities</li>
+        <li>✔ Secure your own professional profile page</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- Modal Learn Service Form -->
+<!-- Modal Learn Service Form -->
+<div id="learnServiceModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Add Your Service to Learn Page</h3>
+    <form id="learnServiceForm" style="display:flex; flex-direction:column; gap:10px;">
+      
+      <label>Service Title</label>
+      <input type="text" name="learn_title" placeholder="e.g. Web Development">
+
+      <label>Service Description</label>
+      <textarea name="learn_description" rows="4" placeholder="Describe your service"></textarea>
+
+      <label>Level</label>
+      <select name="learn_level">
+        <option value="">Select Level</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+
+      <label>Length</label>
+      <input type="text" name="learn_length" placeholder="e.g. 3h 20m">
+
+      <label>Upload Image</label>
+      <input type="file" name="learn_image" accept="image/*">
+
+      <button type="button" class="btn" id="learnAddBtn">Add to Invoice</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- EmailJS & jsPDF -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  // Initialize EmailJS
+  (function(){ emailjs.init("PoKhp62e8cRd43a0C"); })();
+
+  // Modal functionality
+  const learnCheckbox = document.getElementById('addToLearn');
+  const modal = document.getElementById('learnServiceModal');
+  const closeBtn = document.querySelector('.modal .close');
+  const learnAddBtn = document.getElementById('learnAddBtn');
+  let learnData = {};
+
+  learnCheckbox.addEventListener('change', () => { 
+    if(learnCheckbox.checked){ modal.style.display='block'; } 
+  });
+
+  closeBtn.addEventListener('click', () => { 
+    modal.style.display='none'; 
+    learnCheckbox.checked=false; 
+  });
+
+  window.addEventListener('click', (e) => { 
+    if(e.target==modal){ modal.style.display='none'; learnCheckbox.checked=false; } 
+  });
+
+  learnAddBtn.addEventListener('click', () => {
+    const form = document.getElementById('learnServiceForm');
+    learnData.title = form.learn_title.value;
+    learnData.description = form.learn_description.value;
+    learnData.level = form.learn_level.value;
+    learnData.length = form.learn_length.value;
+    learnData.image = form.learn_image.files[0];
+    modal.style.display='none';
+    alert("✅ Learn service added! It will be included in your invoice.");
+  });
+
+  // Subscription form submission
+  document.getElementById("subscriptionForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const form = this;
+
+    // Remove previous hidden inputs if any
+    ['learn_title','learn_description','learn_level','learn_length'].forEach(name => {
+      const oldInput = form.querySelector(`input[name="${name}"]`);
+      if(oldInput) oldInput.remove();
+    });
+
+    // Add hidden inputs for Learn Service if available
+    if(learnData.title && learnData.description){
+      for (const key of ['title','description','level','length']){
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = `learn_${key}`;
+        input.value = learnData[key];
+        form.appendChild(input);
+      }
+    }
+
+    // Send form via EmailJS
+    emailjs.sendForm("service_guo4kj3", "template_2nn2n8q", form)
+      .then(() => {
+        document.getElementById("formMessage").innerText = "✅ Subscription request sent successfully!";
+        generateInvoice(form);
+        form.reset();
+        learnData = {};
+      }, (error) => {
+        document.getElementById("formMessage").innerText = "❌ Failed to send. Please try again.";
+        console.error(error);
+      });
+  });
+
+  // PDF Invoice generation
+  async function generateInvoice(form){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const name = form.full_name.value;
+    const business = form.business_name.value;
+    const email = form.email.value;
+    const phone = form.phone.value;
+    const skills = form.skills.value;
+
+    const price = form.price.value;
+    const oldPrice = form.oldPrice.value;
+    const delivery = form.delivery.value;
+
+    const learnServiceTitle = form.learn_title ? form.learn_title.value : null;
+    const learnServiceDesc = form.learn_description ? form.learn_description.value : null;
+    const learnLevel = form.learn_level ? form.learn_level.value : null;
+    const learnLength = form.learn_length ? form.learn_length.value : null;
+
+    const now = new Date();
+    const invoiceNumber = "INV-"+now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,'0')+"-"+String(now.getDate()).padStart(2,'0')+"-"+now.getTime();
+
+    doc.setFontSize(20); doc.setTextColor(44,62,80); doc.text("Creative Masters ArtLink",20,30);
+    doc.setFontSize(14); doc.setTextColor(100); doc.text("Subscription Invoice",20,40);
+    doc.setDrawColor(41,128,185); doc.setLineWidth(1); doc.line(20,45,190,45);
+    doc.setFontSize(12); doc.setTextColor(0);
+    doc.text(`Invoice Number: ${invoiceNumber}`,20,55);
+    doc.text(`Date Issued: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`,20,65);
+
+    doc.setFillColor(230,247,255); doc.rect(20,75,170,60,"F");
+    doc.setTextColor(44,62,80); 
+    doc.text(`Name: ${name}`,25,85);
+    doc.text(`Business: ${business}`,25,95);
+    doc.text(`Email: ${email}`,25,105);
+    doc.text(`Phone: ${phone}`,25,115);
+    doc.setFont("times","italic"); doc.setTextColor(52,73,94);
+    doc.text(`Skills / Services: ${skills}`,20,130,{maxWidth:170});
+
+    // Service Details
+    doc.setFont("helvetica","bold"); doc.setTextColor(41,128,185);
+    doc.text("Service Details:", 20,145);
+    doc.setFont("times","normal"); doc.setTextColor(52,73,94);
+    doc.text(`Price: R${price}`, 25,155);
+    if(oldPrice) doc.text(`Old Price: R${oldPrice}`,25,165);
+    doc.text(`Delivery: ${delivery}`,25,175);
+
+    // Learn Page
+    if(learnServiceTitle && learnServiceDesc){
+      doc.setFont("helvetica","bold"); doc.setTextColor(41,128,185);
+      doc.text("Learn Service Info:",20,190);
+      doc.setFont("times","italic"); doc.setTextColor(52,73,94);
+      doc.text(`Title: ${learnServiceTitle}`,20,200,{maxWidth:170});
+      doc.text(`Description: ${learnServiceDesc}`,20,210,{maxWidth:170});
+      if(learnLevel) doc.text(`Level: ${learnLevel}`,20,220,{maxWidth:170});
+      if(learnLength) doc.text(`Length: ${learnLength}`,20,230,{maxWidth:170});
+    }
+
+    doc.setFont("helvetica","bold"); doc.setTextColor(192,57,43);
+    doc.text("Subscription Fee: R200 / month",20,245);
+    doc.setTextColor(231,76,60); doc.text("Status: Pending Payment",20,255);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(100);
+    doc.text("Thank you for subscribing to Creative Masters ArtLink!",20,270);
+    doc.text("For support, contact: support@creativemasters.com",20,280);
+
+    doc.save(`${invoiceNumber}.pdf`);
+  }
+</script>
+
+
+
+
+<!-- Footer -->
+<footer class="footer" style="background:#0d1b2a; color:#fff; padding:40px 20px; font-family:Arial, sans-serif;">
+  <div class="container footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;">
+    
+    <!-- About / Contact -->
+    <div>
+      <h4 style="margin-bottom:15px;">Creative Masters Art Link</h4>
+      <p style="color:#ccc;">Premier creative marketplace and portfolio platform connecting African artists, designers, and creatives.</p>
+      <p style="color:#ccc;">14 Riverbend Road, Petra Nera, Johannesburg</p>
+      <p style="color:#ccc;">Email: info@creativemasters.co.za &nbsp;<br>&nbsp;Phone: +27 81 746 2685</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 style="margin-bottom:15px;">Quick Links</h4>
+      <a href="about.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">About Us</a>
+      <a href="services.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Portfolio</a>
+      <a href="marketplace.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Marketplace</a>
+      <a href="events.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Events</a>
+      <a href="learn.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Learn</a>
+    </div>
+
+    <!-- Follow Us -->
+    <div>
+  <h4 style="margin-bottom:15px;">Follow Us</h4>
+  <a href="https://www.facebook.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://twitter.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-twitter"></i>
+  </a>
+  <a href="https://www.linkedin.com/" target="_blank" style="display:inline-block; color:#fff; font-size:20px;">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+</div>
+
+    <!-- Our Team / Copyright -->
+    <div>
+      <h4 style="margin-bottom:15px;">Our Team</h4>
+      <p>Sibongakonke Brilliant Makhanya – Founder & CEO</p>
+      <p>Happy Ndlovu – Team Member</p>
+      <p>Skylar Makhanya – Team Member</p>
+      <p style="color:#aaa; margin-top:20px;">© 2025 Creative Masters Art Link. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

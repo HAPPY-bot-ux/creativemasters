@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn • Creative Masters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Creative Masters ArtLink — the hub for African creatives to showcase, get booked, sell, learn and collaborate." />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <div class="logo">
+        <img src="./assets/WhatsApp Image 2025-08-29 at 20.11.26_c6dc3c5b.jpg" alt="">
+      </div>
+      <span>Creative Masters</span>
+    </a>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-links" id="navLinks"> 
+      <a href="main.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Portfolio</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="events.html">Events</a>
+      <a href="learn.html">Learn</a>
+      <a href="index.html" title="Logout" style="margin-left:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--muted)" viewBox="0 0 24 24">
+          <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm5-11H3c-1.1 0-2 .9-2 2v6h2V4h18v16H3v-6H1v6c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: var(--bg, #0b0f14);
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    position: sticky;  
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Hide navbar when scrolling down */
+  nav.hide {
+    transform: translateY(-100%);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text, #fff);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* Tablet & smaller */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 60px;
+      right: 1rem;
+      width: 200px;
+      background: #111722;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+      border-radius: 12px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.show {
+      transform: scaleY(1);
+    }
+
+    .nav-links a {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--text, #fff);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Small phones */
+  @media (max-width: 480px) {
+    nav {
+      padding: 0.5rem 1rem;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+    }
+
+    .nav-links {
+      width: 160px;
+      padding: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+  }
+
+  /* Extra small phones */
+  @media (max-width: 360px) {
+    .nav-links {
+      width: 140px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Animate hamburger into an X */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+</style>
+
+
+<script>
+  const navbar = document.getElementById("navbar");
+  let lastScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > lastScrollY) navbar.classList.add("hide");
+    else navbar.classList.remove("hide");
+    lastScrollY = window.scrollY;
+  });
+
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    hamburger.classList.toggle("active");
+  });
+</script>
+
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center; margin-bottom:10px;">Learning Hub</h2>
+    <p style="text-align:center; color:#555; margin-bottom:40px;">
+      Access tutorials, masterclasses, and business resources — or teach your skills to earn.
+    </p>
+    <div class="grid cards" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- Schedule Modal -->
+<div id="scheduleModal" class="modal">
+  <div class="modal-content">
+    <h3>Request Your Lesson</h3>
+    <form id="scheduleForm">
+      <div>
+        <label>Course:</label>
+        <input type="text" id="courseName" readonly>
+      </div>
+      <div>
+        <label>Select Date:</label>
+        <input type="date" id="startDate" required>
+      </div>
+      <div>
+        <label>Select Time:</label>
+        <input type="time" id="startTime" required>
+      </div>
+      <button type="submit" class="btn primary">Request Lesson</button>
+    </form>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div id="detailsModal" class="modal">
+  <div class="modal-content">
+    <h3 id="detailsTitle">Course Title</h3>
+    <p id="detailsContent"></p>
+    <button class="btn primary" onclick="detailsModal.style.display='none'">Close</button>
+  </div>
+</div>
+
+<style>
+  .section .container { max-width:1200px; margin:0 auto; padding:0 1rem; }
+  .grid.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; }
+
+  .card { 
+    background: linear-gradient(145deg, #ffffff, #f1f3f6); 
+    border-radius: 20px; 
+    padding: 25px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+    display: flex; flex-direction: column; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; 
+  }
+
+  .card:hover { 
+    transform: translateY(-8px) scale(1.02); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+    background: linear-gradient(145deg, #e6f0ff, #ffffff); 
+  }
+
+  .card .badge { 
+    background: #007bff; 
+    color: #fff; 
+    padding: 6px 14px; 
+    border-radius: 50px; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    margin-bottom: 12px; 
+    align-self: flex-start;
+  }
+
+  .card .title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; color: #0d1b2a; }
+  .card .muted { color: #555; margin-bottom: 15px; font-size: 0.95rem; }
+  .card .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn.primary { background: #28a745; color: #fff; transition: 0.3s ease; flex:1; text-align:center; }
+  .btn.primary:hover { background: #218838; transform: translateY(-2px); }
+
+  /* Modal */
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+  .modal-content { background:#f9f9f9; color:#111; padding:25px; border-radius:12px; width:90%; max-width:400px; display:flex; flex-direction:column; gap:12px; animation:fadeIn 0.3s ease-in-out; box-shadow:0 8px 20px rgba(0,0,0,0.25);}
+  .modal-content input { padding:10px 12px; border-radius:6px; border:1px solid #bbb; width:100%; background:#fff; color:#000; }
+  .modal-content label { font-size:0.9rem; color:#222; margin-bottom:3px; display:block; }
+  .modal-content button { background:#007bff; color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:600; }
+  .modal-content button:hover { background:#0056b3; }
+
+  @media(max-width:768px){ .grid.cards { grid-template-columns:1fr; } .card .actions { flex-direction: column; } }
+</style>
+
+<script>
+  // Courses data with WhatsApp numbers
+const courses = [
+  { title:'Logo Design Masterclass', level:'Intermediate', length:'3h 20m', details:'Learn logo design principles, vector tools, typography, and branding to create professional logos.', whatsapp:'27676080195' },
+  { title:'Beat Production for Amapiano', level:'Beginner', length:'2h 05m', details:'Step-by-step guide to producing Amapiano beats using popular DAWs, samples, and mixing tips.', whatsapp:'27726550855' },
+  { title:'Portrait Photography Lighting', level:'Advanced', length:'4h 10m', details:'Master portrait lighting techniques including natural light, studio setups, and editing tips.', whatsapp:'27679876543' },
+  { title:'Creative Business 101', level:'All Levels', length:'2h 45m', details:'Learn how to start and run a creative business, marketing strategies, and managing clients.', whatsapp:'27670011223' },
+  { title:'Video Editing: Color & Motion', level:'Intermediate', length:'3h 50m', details:'Editing videos professionally with color grading, motion graphics, and storytelling techniques.', whatsapp:'27670123456' },
+  { title:'Digital Illustration with Procreate', level:'Beginner', length:'2h 30m', details:'Create stunning digital illustrations on iPad using Procreate, brushes, layers, and effects.', whatsapp:'27670987654' },
+  { title:'Advanced UI/UX Design', level:'Advanced', length:'3h 15m', details:'Learn UI/UX principles, wireframing, prototyping, and design systems.', whatsapp:'27671234567' },
+  { title:'Music Marketing Mastery', level:'All Levels', length:'2h 50m', details:'Learn how to market music online, build fanbase, and monetize your tracks.', whatsapp:'27676543210' }
+];
+
+const visibleLimit = 6; // Initially visible courses
+const coursesGrid = document.getElementById('coursesGrid');
+const scheduleModal = document.getElementById('scheduleModal');
+const scheduleForm = document.getElementById('scheduleForm');
+const courseNameInput = document.getElementById('courseName');
+let selectedCourse = "";
+let selectedWhatsapp = "";
+
+const detailsModal = document.getElementById('detailsModal');
+const detailsTitle = document.getElementById('detailsTitle');
+const detailsContent = document.getElementById('detailsContent');
+
+let isExpanded = false; // Tracks toggle state
+let viewMoreBtn;
+
+// Render courses and setup toggle button
+function renderCourses() {
+  coursesGrid.innerHTML = ""; // Clear existing
+
+  courses.forEach((c, index) => {
+    const courseDiv = document.createElement('div');
+    courseDiv.className = "card";
+    if(index >= visibleLimit) courseDiv.style.display = "none"; // Hide extra
+    courseDiv.innerHTML = `
+      <div class="badge"><i class="fas fa-star"></i> ${c.level}</div>
+      <div class="title">${c.title}</div>
+      <div class="muted"><i class="fas fa-clock"></i> ${c.length}</div>
+      <div class="actions">
+        <button class="btn primary" onclick="openScheduleModal('${c.title}')">Request Lesson</button>
+        <button class="btn primary" onclick="openDetailsModal('${c.title}')">Details</button>
+      </div>
+    `;
+    coursesGrid.appendChild(courseDiv);
+  });
+
+  // Add toggle button if needed
+  if(courses.length > visibleLimit) {
+    viewMoreBtn = document.createElement('button');
+    viewMoreBtn.textContent = "View More Courses";
+    viewMoreBtn.className = "btn secondary";
+    viewMoreBtn.style.fontSize = "0.9rem";
+    viewMoreBtn.style.padding = "5px 10px";
+    viewMoreBtn.style.marginTop = "15px";
+    viewMoreBtn.addEventListener('click', toggleCourses);
+    coursesGrid.appendChild(viewMoreBtn);
+  }
+}
+
+// Toggle extra courses
+function toggleCourses() {
+  isExpanded = !isExpanded;
+  document.querySelectorAll('#coursesGrid .card').forEach((card, i) => {
+    if(i >= visibleLimit) card.style.display = isExpanded ? "block" : "none";
+  });
+  viewMoreBtn.textContent = isExpanded ? "Show Less" : "View More Courses";
+}
+
+// Modal functions
+function openScheduleModal(courseTitle){
+  const course = courses.find(c=>c.title===courseTitle);
+  selectedCourse = courseTitle;
+  selectedWhatsapp = course.whatsapp;
+  courseNameInput.value = courseTitle;
+  scheduleModal.style.display = "flex";
+}
+
+function openDetailsModal(courseTitle){
+  const course = courses.find(c=>c.title===courseTitle);
+  detailsTitle.textContent = course.title;
+  detailsContent.textContent = course.details;
+  detailsModal.style.display = "flex";
+}
+
+// Close modals when clicking outside
+[scheduleModal, detailsModal].forEach(modal => { 
+  modal.addEventListener("click", e => {
+    if(e.target === modal) modal.style.display = "none";
+  }); 
+});
+
+// Schedule form submission
+scheduleForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const date = document.getElementById('startDate').value;
+  const time = document.getElementById('startTime').value;
+  if(!date || !time){ alert("Please select date and time"); return; }
+  const message = encodeURIComponent(`Hi! I want to enroll in "${selectedCourse}". Preferred start: ${date} at ${time}. Please schedule a Microsoft Teams session.`);
+  window.open(`https://wa.me/${selectedWhatsapp}?text=${message}`, "_blank");
+  scheduleModal.style.display="none";
+});
+
+// Initialize
+renderCourses();
+
+</script>
+
+<footer class="footer" style="background:#0d1b2a; color:#fff; padding:40px 20px; font-family:Arial, sans-serif;">
+  <div class="container footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;">
+    
+    <!-- About / Contact -->
+    <div>
+      <h4 style="margin-bottom:15px;">Creative Masters Art Link</h4>
+      <p style="color:#ccc;">Premier creative marketplace and portfolio platform connecting African artists, designers, and creatives.</p>
+      <p style="color:#ccc;">14 Riverbend Road, Petra Nera, Johannesburg</p>
+      <p style="color:#ccc;">Email: info@creativemasters.co.za &nbsp;<br>&nbsp;Phone: +27 81 746 2685</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 style="margin-bottom:15px;">Quick Links</h4>
+      <a href="about.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">About Us</a>
+      <a href="services.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Portfolio</a>
+      <a href="marketplace.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Marketplace</a>
+      <a href="events.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Events</a>
+      <a href="learn.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Learn</a>
+    </div>
+
+    <!-- Follow Us -->
+     <div>
+  <h4 style="margin-bottom:15px;">Follow Us</h4>
+  <a href="https://www.facebook.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://twitter.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-twitter"></i>
+  </a>
+  <a href="https://www.linkedin.com/" target="_blank" style="display:inline-block; color:#fff; font-size:20px;">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+</div>
+
+    <!-- Our Team / Copyright -->
+    <div>
+      <h4 style="margin-bottom:15px;">Our Team</h4>
+      <p>Sibongakonke Brilliant Makhanya – Founder & CEO</p>
+      <p>Happy Ndlovu – Team Member</p>
+      <p>Skylar Makhanya – Team Member</p>
+      <p style="color:#aaa; margin-top:20px;">© 2025 Creative Masters Art Link. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

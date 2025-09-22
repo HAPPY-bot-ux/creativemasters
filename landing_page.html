@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome • Creative Masters</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --text: #e6edf3;
+      --primary: #7c5cff;
+      --primary2: #00d4ff;
+      --accent: #ffd166;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Background image with overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      filter: brightness(0.3);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(0, 212, 255, 0.3));
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: slideDown 1.5s ease forwards;
+    }
+
+    #tagline {
+      color: #c0cbd5;
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      min-height: 2em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border-radius: 14px;
+      font-weight: 700;
+      margin-top: 2rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary2));
+      color: #0b0f14;
+      font-size: 1.1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Floating glowing shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      background: var(--primary2);
+      animation: float 8s infinite ease-in-out alternate;
+    }
+
+    .shape.one { width: 150px; height: 150px; top: 10%; left: 5%; }
+    .shape.two { width: 80px; height: 80px; bottom: 15%; right: 10%; background: var(--accent); }
+    .shape.three { width: 100px; height: 100px; top: 40%; right: 20%; background: var(--primary); }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #8894a2;
+      margin-top: 3rem;
+      animation: fadeIn 2.5s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-30px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-40px); }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .btn { display: block; margin: 2rem auto 0 auto; width: 80%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating shapes -->
+  <div class="shape one"></div>
+  <div class="shape two"></div>
+  <div class="shape three"></div>
+
+  <div class="container">
+    <h1>Welcome to Creative Masters</h1>
+    <p id="tagline"></p>
+    <a class="btn" href="index.html">Click Here to Get Started</a>
+
+    <div class="footer">
+      &copy; 2025 Creative Masters. All rights reserved.
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect for tagline
+    const text = "Empowering African Creatives to get discovered, earn, and grow their skills.";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("tagline").textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>

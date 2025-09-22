@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About • Creative Masters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Creative Masters ArtLink — the hub for African creatives to showcase, get booked, sell, learn and collaborate." />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <div class="logo">
+        <img src="./assets/WhatsApp Image 2025-08-29 at 20.11.26_c6dc3c5b.jpg" alt="">
+      </div>
+      <span>Creative Masters</span>
+    </a>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-links" id="navLinks"> 
+      <a href="main.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="services.html">Portfolio</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="events.html">Events</a>
+      <a href="learn.html">Learn</a>
+      <a href="index.html" title="Logout" style="margin-left:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--muted)" viewBox="0 0 24 24">
+          <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm5-11H3c-1.1 0-2 .9-2 2v6h2V4h18v16H3v-6H1v6c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: var(--bg, #0b0f14);
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    position: sticky;  
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Hide navbar when scrolling down */
+  nav.hide {
+    transform: translateY(-100%);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text, #fff);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* Tablet & smaller */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 60px;
+      right: 1rem;
+      width: 200px;
+      background: #111722;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+      border-radius: 12px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.show {
+      transform: scaleY(1);
+    }
+
+    .nav-links a {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--text, #fff);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Small phones */
+  @media (max-width: 480px) {
+    nav {
+      padding: 0.5rem 1rem;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+    }
+
+    .nav-links {
+      width: 160px;
+      padding: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+  }
+
+  /* Extra small phones */
+  @media (max-width: 360px) {
+    .nav-links {
+      width: 140px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Animate hamburger into an X */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+</style>
+
+
+<script>
+  const navbar = document.getElementById("navbar");
+  let lastScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > lastScrollY) navbar.classList.add("hide");
+    else navbar.classList.remove("hide");
+    lastScrollY = window.scrollY;
+  });
+
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    hamburger.classList.toggle("active");
+  });
+</script>
+
+<section class="section">
+  <div class="container">
+    <h2 id="vision" style="text-align:center;">About Creative Masters</h2>
+    <p class="lead" style="text-align:center; max-width:800px; margin:0 auto;">
+      Creative Masters is a digital platform for creatives to manage portfolios, get booked, sell services, collaborate and grow their businesses.
+    </p>
+
+    <div class="grid cards">
+
+      <!-- Vision -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800');">
+        <div class="title">Vision</div>
+        <p class="muted">Become the leading hub for African creativity, empowering local creatives to earn, scale, and gain international recognition.</p>
+      </div>
+
+      <!-- Mission -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800');">
+        <div class="title">Mission</div>
+        <p class="muted">Make it simple to build portfolios, receive bookings & payments, network & collaborate, access learning, and join events & gigs.</p>
+      </div>
+
+      <!-- Audience -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800');">
+        <div class="title">Audience</div>
+        <p class="muted">Creatives seeking exposure, clients & brands booking talent, and communities & fans engaging with creative culture.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center;">Core Features</h2>
+    <div class="grid cards">
+
+      <!-- Creative Portfolios -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800');">
+        <div class="badge">1</div>
+        <div class="title">Creative Portfolios</div>
+        <p class="muted">Profiles with bios, skills, showcases and downloadable CVs.</p>
+      </div>
+
+      <!-- Marketplace -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800');">
+        <div class="badge">3</div>
+        <div class="title">Marketplace</div>
+        <p class="muted">Sell services, artwork, merch and digital products.</p>
+      </div>
+
+      <!-- Collaboration -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800');">
+        <div class="badge">4</div>
+        <div class="title">Collaboration</div>
+        <p class="muted">Connect, chat and collaborate on projects with other creatives.</p>
+      </div>
+
+      <!-- Events & Opportunities -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=800');">
+        <div class="badge">5</div>
+        <div class="title">Events & Opportunities</div>
+        <p class="muted">Discover gigs, competitions, workshops and exhibitions.</p>
+      </div>
+
+      <!-- Learning Hub -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=800');">
+        <div class="badge">6</div>
+        <div class="title">Learning Hub</div>
+        <p class="muted">Masterclasses, tutorials and business resources.</p>
+      </div>
+
+      <!-- Reviews & Ratings -->
+      <div class="card" style="background-image:url('https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=800');">
+        <div class="badge">7</div>
+        <div class="title">Reviews & Ratings</div>
+        <p class="muted">Build trust with post-project ratings and feedback.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.section { 
+  padding: 60px 0; 
+}
+
+.grid.cards { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+  gap: 25px; 
+  margin-top: 25px; 
+}
+
+.card { 
+  position: relative;
+  border-radius: 20px; 
+  overflow: hidden; 
+  height: 300px;
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+  transition: transform 0.3s, box-shadow 0.3s;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.card::before { 
+  content: ""; 
+  position: absolute; 
+  top: 0; left: 0; 
+  width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.55); 
+  z-index: 1;
+}
+
+.card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+}
+
+.card .badge,
+.card .title,
+.card .muted { 
+  position: relative; 
+  z-index: 2; 
+}
+
+.card .badge { 
+  background:#007bff; 
+  color:#fff; 
+  padding:6px 14px; 
+  border-radius:50px; 
+  font-size:0.9rem; 
+  font-weight:700; 
+  margin-bottom:10px; 
+  display:inline-block; 
+}
+
+.card .title { 
+  font-size: 1.3rem; 
+  font-weight: 700; 
+  margin-bottom: 10px; 
+  color: #fff; 
+}
+
+.card .muted { 
+  font-size: 0.95rem; 
+  max-width: 85%; 
+  margin: 0 auto; 
+  color: #eee;
+}
+</style>
+
+<footer class="footer" style="background:#0d1b2a; color:#fff; padding:40px 20px; font-family:Arial, sans-serif;">
+  <div class="container footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;">
+    
+    <!-- About / Contact -->
+    <div>
+      <h4 style="margin-bottom:15px;">Creative Masters Art Link</h4>
+      <p style="color:#ccc;">Premier creative marketplace and portfolio platform connecting African artists, designers, and creatives.</p>
+      <p style="color:#ccc;">14 Riverbend Road, Petra Nera, Johannesburg</p>
+      <p style="color:#ccc;">Email: info@creativemasters.co.za &nbsp;<br>&nbsp;Phone: +27 81 746 2685</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 style="margin-bottom:15px;">Quick Links</h4>
+      <a href="about.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">About Us</a>
+      <a href="services.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Portfolio</a>
+      <a href="marketplace.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Marketplace</a>
+      <a href="events.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Events</a>
+      <a href="learn.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Learn</a>
+    </div>
+
+    <!-- Follow Us -->
+     <div>
+  <h4 style="margin-bottom:15px;">Follow Us</h4>
+  <a href="https://www.facebook.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://twitter.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-twitter"></i>
+  </a>
+  <a href="https://www.linkedin.com/" target="_blank" style="display:inline-block; color:#fff; font-size:20px;">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+</div>
+
+    <!-- Our Team / Copyright -->
+    <div>
+      <h4 style="margin-bottom:15px;">Our Team</h4>
+      <p>Sibongakonke Brilliant Makhanya – Founder & CEO</p>
+      <p>Happy Ndlovu – Team Member</p>
+      <p>Skylar Makhanya – Team Member</p>
+      <p style="color:#aaa; margin-top:20px;">© 2025 Creative Masters Art Link. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

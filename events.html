@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events • Creative Masters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Creative Masters ArtLink — the hub for African creatives to showcase, get booked, sell, learn and collaborate." />
+</head>
+<body>
+
+ <nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <div class="logo">
+        <img src="./assets/WhatsApp Image 2025-08-29 at 20.11.26_c6dc3c5b.jpg" alt="">
+      </div>
+      <span>Creative Masters</span>
+    </a>
+
+    <!-- Hamburger button -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Links -->
+    <div class="nav-links" id="navLinks"> 
+      <a href="main.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Portfolio</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="events.html">Events</a>
+      <a href="learn.html">Learn</a>
+      
+
+      <!-- Logout icon -->
+      <a href="index.html" title="Logout" style="margin-left:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--muted)" viewBox="0 0 24 24">
+          <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm5-11H3c-1.1 0-2 .9-2 2v6h2V4h18v16H3v-6H1v6c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: var(--bg, #0b0f14);
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    position: sticky;  
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Hide navbar when scrolling down */
+  nav.hide {
+    transform: translateY(-100%);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text, #fff);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* Tablet & smaller */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 60px;
+      right: 1rem;
+      width: 200px;
+      background: #111722;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+      border-radius: 12px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.show {
+      transform: scaleY(1);
+    }
+
+    .nav-links a {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--text, #fff);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Small phones */
+  @media (max-width: 480px) {
+    nav {
+      padding: 0.5rem 1rem;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+    }
+
+    .nav-links {
+      width: 160px;
+      padding: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+  }
+
+  /* Extra small phones */
+  @media (max-width: 360px) {
+    .nav-links {
+      width: 140px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Animate hamburger into an X */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+</style>
+
+
+<script>
+  const navbar = document.getElementById("navbar");
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > lastScrollY) {
+      // Scrolling down → hide navbar
+      navbar.classList.add("hide");
+    } else {
+      // Scrolling up → show navbar
+      navbar.classList.remove("hide");
+    }
+    lastScrollY = window.scrollY;
+  });
+</script>
+
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    hamburger.classList.toggle("active");
+  });
+</script>
+
+  
+
+  
+<section class="section">
+  <div class="container">
+    <h2>Events & Opportunities</h2>
+    <p class="lead">Gigs, competitions, workshops, festivals and exhibitions curated for African creatives.</p>
+    
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="eventsTable">
+        <!-- Filled by JS -->
+      </tbody>
+    </table>
+
+    <button id="viewMoreBtn" style="display:none; margin-top:10px;">View All Events</button>
+  </div>
+</section>
+
+<script>
+  
+
+// Update you Events here follow the format
+const events = [
+  { name: 'Joburg Creators Festival', date: '2025-09-14', loc: 'Johannesburg', url: 'https://joburgcreatorsfestival.com' },
+  { name: 'Cape Town Film & Motion Summit', date: '2025-10-03', loc: 'Cape Town', url: 'https://capetownfilmsummit.co.za' },
+  { name: 'Durban Beats & Culture Night', date: '2025-11-21', loc: 'Durban', url: 'https://durbanbeatsculture.com' },
+  { name: 'Africa Design Week', date: '2026-02-10', loc: 'Nairobi', url: 'https://africadesignweek.org' },
+  { name: 'Lagos Creative Expo', date: '2026-03-15', loc: 'Lagos', url: '#' },
+  { name: 'Accra Digital Arts Summit', date: '2026-04-22', loc: 'Accra', url: '#' },
+  
+];
+
+const eventsTableBody = document.getElementById('eventsTable');
+const viewMoreBtn = document.getElementById('viewMoreBtn');
+let showingAll = false;
+
+function renderEvents() {
+  eventsTableBody.innerHTML = '';
+  const eventsToShow = showingAll ? events : events.slice(0,5);
+
+  eventsToShow.forEach(e => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${e.name}</td>
+      <td>${new Date(e.date).toLocaleDateString()}</td>
+      <td>${e.loc}</td>
+      <td><a class="btn ghost" href="${e.url}" target="_blank" rel="noopener noreferrer">Visit</a></td>
+    `;
+    eventsTableBody.appendChild(tr);
+  });
+
+  if(events.length > 5){
+    viewMoreBtn.style.display = 'inline-block';
+    viewMoreBtn.textContent = showingAll ? 'Show Less' : 'View All Events';
+  } else {
+    viewMoreBtn.style.display = 'none';
+  }
+}
+
+viewMoreBtn.addEventListener('click', () => {
+  showingAll = !showingAll;
+  renderEvents();
+});
+
+// Initial render
+renderEvents();
+
+
+</script>
+
+<style>
+  #viewMoreBtn {
+  background: linear-gradient(90deg, #7c5cff, #5e3bbd);
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block;
+}
+
+#viewMoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.4);
+}
+
+#viewMoreBtn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.3);
+}
+
+</style>
+  
+<footer class="footer" style="background:#0d1b2a; color:#fff; padding:40px 20px; font-family:Arial, sans-serif;">
+  <div class="container footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;">
+    
+    <!-- About / Contact -->
+    <div>
+      <h4 style="margin-bottom:15px;">Creative Masters Art Link</h4>
+      <p style="color:#ccc;">Premier creative marketplace and portfolio platform connecting African artists, designers, and creatives.</p>
+      <p style="color:#ccc;">14 Riverbend Road, Petra Nera, Johannesburg</p>
+      <p style="color:#ccc;">Email: info@creativemasters.co.za &nbsp;<br>&nbsp;Phone: +27 81 746 2685</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 style="margin-bottom:15px;">Quick Links</h4>
+      <a href="about.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">About Us</a>
+      <a href="services.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Portfolio</a>
+      <a href="marketplace.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Marketplace</a>
+      <a href="events.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Events</a>
+      <a href="learn.html" style="display:block; color:#fff; margin-bottom:5px; text-decoration:none;">Learn</a>
+    </div>
+
+    <!-- Follow Us -->
+   <div>
+  <h4 style="margin-bottom:15px;">Follow Us</h4>
+  <a href="https://www.facebook.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://twitter.com/" target="_blank" style="display:inline-block; margin-right:10px; color:#fff; font-size:20px;">
+    <i class="fab fa-twitter"></i>
+  </a>
+  <a href="https://www.linkedin.com/" target="_blank" style="display:inline-block; color:#fff; font-size:20px;">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+</div>
+
+    <!-- Our Team / Copyright -->
+    <div>
+      <h4 style="margin-bottom:15px;">Our Team</h4>
+      <p>Sibongakonke Brilliant Makhanya – Founder & CEO</p>
+      <p>Happy Ndlovu – Team Member</p>
+      <p>Skylar Makhanya – Team Member</p>
+      <p style="color:#aaa; margin-top:20px;">© 2025 Creative Masters Art Link. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
